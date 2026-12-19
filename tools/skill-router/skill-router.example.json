@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "description": "Example single-source skill routing policy using the skills in this repository.",
+  "strict": false,
+  "required": {
+    "new-feature": ["once-ara"],
+    "adopt-external-skill": ["beceri-alimi"],
+    "media": ["video-uretim"]
+  },
+  "families": {
+    "media": {
+      "entry": "video-uretim",
+      "members": ["ses-uretim", "uc-boyut"],
+      "max": 1,
+      "note": "Start media workflows with video-uretim and invoke at most one specialist sub-skill unless needed."
+    }
+  },
+  "lists": {
+    "agent-prompt": {
+      "format": "code",
+      "target": "CLAUDE.md / AGENTS.md skills summary",
+      "entries": [
+        { "skills": ["once-ara"], "when": "before building a new tool, script, or skill" },
+        { "skills": ["beceri-alimi"], "when": "vetting an external GitHub skill or plugin" },
+        { "skills": ["gdpr-kvkk"], "when": "personal data, GDPR, or Turkish KVKK" },
+        { "skills": ["iso27001"], "when": "ISMS, Annex A controls, SoA, or audit prep" },
+        { "skills": ["ste100"], "when": "simplified technical English UI copy or docs" },
+        { "skills": ["video-uretim"], "when": "deterministic narrated MP4 video" },
+        { "skills": ["ses-uretim"], "when": "offline Turkish TTS and SRT subtitles" },
+        { "skills": ["uc-boyut"], "when": "headless Blender Cycles CPU 3D renders" }
+      ]
+    },
+    "plain-summary": {
+      "format": "plain",
+      "entries": [
+        { "skills": ["once-ara", "beceri-alimi"], "separator": " / ", "when": "reuse & vetting" },
+        { "skills": ["gdpr-kvkk", "iso27001", "ste100"], "separator": ", ", "when": "compliance & copy" },
+        { "skills": ["video-uretim", "ses-uretim", "uc-boyut"], "separator": ", ", "when": "local media" }
+      ]
+    }
+  },
+  "eval_cases": [
+    {
+      "prompt": "We want to export user health records as CSV. What privacy requirements apply under GDPR and KVKK?",
+      "expected": ["gdpr-kvkk"],
+      "forbidden": ["iso27001"]
+    },
+    {
+      "prompt": "Should we adopt this GitHub skill repo into our agent setup?",
+      "expected": ["beceri-alimi"]
+    },
+    {
+      "prompt": "Simplify this English error message for non-native readers.",
+      "expected": ["ste100"]
+    },
+    {
+      "prompt": "Produce a narrated explainer MP4 with Turkish subtitles.",
+      "expected": ["video-uretim", "ses-uretim"],
+      "family": "media"
+    }
+  ]
+}

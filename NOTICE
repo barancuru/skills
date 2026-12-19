@@ -1,0 +1,42 @@
+# Third-Party Attribution & License Notices
+
+This repository is licensed under the MIT License (see `LICENSE`), except where
+noted below for adapted upstream materials and referenced models.
+
+## Adapted Skills
+
+### 1. `gdpr-kvkk` and `iso27001` (including `references/`)
+- Source: `alirezarezvani/claude-skills` (https://github.com/alirezarezvani/claude-skills)
+- Pinned commit: `08cd8a9`
+- License: MIT
+- Changes: Adapted `SKILL.md` in Turkish and English, added Turkish KVKK
+  (Law No. 6698) guidance to `gdpr-kvkk`, excluded upstream Python scripts and
+  Germany-specific BDSG references, and generalized examples. Reference guides
+  in `skills/gdpr-kvkk/references/` and `skills/iso27001/references/` are retained
+  under the upstream MIT license.
+
+### 2. `once-ara`
+- Source: `affaan-m/ECC` (`skills/search-first` and `skills/skill-scout`)
+  (https://github.com/affaan-m/ECC)
+- Pinned commit: `4adeee6`
+- License: MIT
+- Changes: Merged and adapted into a single bilingual (TR/EN) workflow for
+  searching existing local and upstream solutions before building new ones.
+  Removed automatic package-install steps and platform-specific plugin paths.
+
+## External Models & Code Referenced by `ses-uretim` (Not Bundled)
+
+Model weights and upstream inference code are NOT distributed in this
+repository. Users download them directly from their official sources:
+
+- **FreyaTTS** — commit `146d36c1cb66`, Apache-2.0
+- **freya-tts-small weights** — revision `fd42f4f23a4f`, Apache-2.0
+- **VoxCPM2 AudioVAE** — revision `7936080b4116`, Apache-2.0 (`audiovae` module)
+
+## Working Summary Disclaimer
+
+- `ste100` is a concise working summary of key ASD-STE100 writing principles
+  and is NOT the official ASD-STE100 specification or approved dictionary.
+- `iso27001` paraphrases Annex A control topics and does NOT reproduce
+  copyrighted ISO standard text.
+- `gdpr-kvkk` is practical compliance guidance, NOT legal advice.
