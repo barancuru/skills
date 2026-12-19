@@ -27,7 +27,8 @@
         { "skills": ["ste100"], "when": "simplified technical English UI copy or docs" },
         { "skills": ["video-uretim"], "when": "deterministic narrated MP4 video" },
         { "skills": ["ses-uretim"], "when": "offline Turkish TTS and SRT subtitles" },
-        { "skills": ["uc-boyut"], "when": "headless Blender Cycles CPU 3D renders" }
+        { "skills": ["uc-boyut"], "when": "headless Blender Cycles CPU 3D renders" },
+        { "skills": ["slop-gatekeeper"], "when": "Poteto Pyramid 4-layer repo audit and verify.sh gate" }
       ]
     },
     "plain-summary": {
@@ -57,6 +58,10 @@
       "prompt": "Produce a narrated explainer MP4 with Turkish subtitles.",
       "expected": ["video-uretim", "ses-uretim"],
       "family": "media"
+    },
+    {
+      "prompt": "Audit this repository against the Poteto Pyramid and add a concise verify.sh quality gate.",
+      "expected": ["slop-gatekeeper"]
     }
   ]
 }

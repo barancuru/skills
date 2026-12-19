@@ -113,8 +113,8 @@ def main():
     en_skills = sorted(d for d in os.listdir(en_dir) if os.path.isdir(os.path.join(en_dir, d))) if os.path.isdir(en_dir) else []
     if tr_skills != en_skills:
         errors.append(f"skills/ and skills-en/ mismatch: tr={tr_skills}, en={en_skills}")
-    if len(tr_skills) != 8:
-        errors.append(f"expected exactly 8 skills, found {len(tr_skills)}: {tr_skills}")
+    if len(tr_skills) != 9:
+        errors.append(f"expected exactly 9 skills, found {len(tr_skills)}: {tr_skills}")
     for base, names in ((tr_dir, tr_skills), (en_dir, en_skills)):
         for name in names:
             md = os.path.join(base, name, "SKILL.md")
@@ -182,7 +182,7 @@ def main():
         return 1
 
     print(
-        f"OK: {file_count} files scanned, 8 TR/EN skills verified, "
+        f"OK: {file_count} files scanned, 9 TR/EN skills verified, "
         f"syntax passed ({py_count} py, {sh_count} sh, {mjs_count} mjs, {json_count} json), 0 leaks"
     )
     return 0

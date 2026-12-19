@@ -4,9 +4,9 @@
 
 **Bilingual (Turkish primary, English secondary)** `SKILL.md` agent skills for Claude Code, OpenAI Codex, Gemini CLI, Cursor, and other compatible agents—plus a zero-dependency overlap checker and single-source skill router.
 
-> Rather than mirroring third-party repositories, this repo publishes our **8 original/adapted skills** and **2 stdlib-only tools**, while crediting the open-source skill repos we rely on in [CURATED.en.md](CURATED.en.md) with pinned commit SHAs and licenses.
+> Rather than mirroring third-party repositories, this repo publishes our **9 original/adapted skills** and **2 stdlib-only tools**, while crediting the open-source skill repos we rely on in [CURATED.en.md](CURATED.en.md) with pinned commit SHAs and licenses.
 
-## Skills (8)
+## Skills (9)
 
 | Skill | Turkish (primary) | English | Summary |
 |---|---|---|---|
@@ -18,6 +18,7 @@
 | `gdpr-kvkk` | [SKILL.md](skills/gdpr-kvkk/SKILL.md) | [SKILL.md](skills-en/gdpr-kvkk/SKILL.md) | GDPR & Turkish KVKK (Law No. 6698) privacy compliance, DPIA, and audit prep (adapted from `alirezarezvani`) |
 | `iso27001` | [SKILL.md](skills/iso27001/SKILL.md) | [SKILL.md](skills-en/iso27001/SKILL.md) | ISO/IEC 27001:2022 ISMS, Annex A controls, SoA, incident response, and audit prep (adapted from `alirezarezvani`) |
 | `ste100` | [SKILL.md](skills/ste100/SKILL.md) | [SKILL.md](skills-en/ste100/SKILL.md) | ASD-STE100 style Simplified Technical English for UI strings, errors, and procedures |
+| `slop-gatekeeper` | [SKILL.md](skills/slop-gatekeeper/SKILL.md) | [SKILL.md](skills-en/slop-gatekeeper/SKILL.md) | Poteto Pyramid 4-layer repo audit and context-efficient `verify.sh` quality gate template |
 
 Shared scripts, Docker recipes, and reference guides live under `skills/<name>/`; `skills-en/<name>/SKILL.md` points to them with relative links.
 

@@ -4,9 +4,9 @@
 
 Yapay zekâ kodlama ve otomasyon ajanları (Claude Code, OpenAI Codex, Gemini CLI, Cursor vb.) için **`SKILL.md`** standardında hazırlanmış **çift dilli (birincil Türkçe, ikincil İngilizce)** özgün beceriler, çakışma denetleyicisi ve tek kaynaklı yönlendirme politikası (`skill-router`).
 
-> Bu depo tüm dış becerilerin kopyalarını barındırmaz. Yalnız kendi özgün ve uyarlanmış **8 becerimizi** ve **2 küçük stdlib aracımızı** yayınlar; günlük kullanımda yararlandığımız açık kaynak becerilere [KAYNAKLAR.md](KAYNAKLAR.md) dosyasında sabit commit SHA ve lisanslarıyla atıf yaparız.
+> Bu depo tüm dış becerilerin kopyalarını barındırmaz. Yalnız kendi özgün ve uyarlanmış **9 becerimizi** ve **2 küçük stdlib aracımızı** yayınlar; günlük kullanımda yararlandığımız açık kaynak becerilere [KAYNAKLAR.md](KAYNAKLAR.md) dosyasında sabit commit SHA ve lisanslarıyla atıf yaparız.
 
-## Beceriler (8)
+## Beceriler (9)
 
 | Beceri | Türkçe | İngilizce | Özet |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Yapay zekâ kodlama ve otomasyon ajanları (Claude Code, OpenAI Codex, Gemini CL
 | `gdpr-kvkk` | [SKILL.md](skills/gdpr-kvkk/SKILL.md) | [SKILL.md](skills-en/gdpr-kvkk/SKILL.md) | GDPR ve Türkiye KVKK (6698 sayılı Kanun) gizlilik uyumu, DPIA ve denetim rehberi (`alirezarezvani` uyarlama) |
 | `iso27001` | [SKILL.md](skills/iso27001/SKILL.md) | [SKILL.md](skills-en/iso27001/SKILL.md) | ISO/IEC 27001:2022 BGYS, Ek-A kontrolleri, SoA, olay yönetimi ve denetim hazırlığı (`alirezarezvani` uyarlama) |
 | `ste100` | [SKILL.md](skills/ste100/SKILL.md) | [SKILL.md](skills-en/ste100/SKILL.md) | ASD-STE100 sade teknik İngilizce tarzında arayüz metni, hata mesajı ve prosedür yazımı |
+| `slop-gatekeeper` | [SKILL.md](skills/slop-gatekeeper/SKILL.md) | [SKILL.md](skills-en/slop-gatekeeper/SKILL.md) | Poteto Pyramid 4 katmanlı repo denetimi ve bağlam-dostu `verify.sh` kalite kapısı şablonu |
 
 Ortak betikler, Docker tarifi ve referans belgeler `skills/<ad>/` altındadır; `skills-en/<ad>/SKILL.md` aynı dosyaları göreli yollarla paylaşır.
 
