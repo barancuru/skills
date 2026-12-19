@@ -53,3 +53,4 @@ Bu liste, iş akışlarımızda kullandığımız veya esinlendiğimiz açık ka
 - [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills), [google-gemini/demolab](https://github.com/google-gemini/demolab), [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills)
 - [xai-org/plugin-marketplace](https://github.com/xai-org/plugin-marketplace) ve [xai-org/grok-build-plugin-cc](https://github.com/xai-org/grok-build-plugin-cc)
 - [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), [steipete/agent-scripts](https://github.com/steipete/agent-scripts), [cloudflare/skills](https://github.com/cloudflare/skills), [huggingface/skills](https://github.com/huggingface/skills), [trailofbits/skills](https://github.com/trailofbits/skills) *(CC-BY-SA-4.0 lisans uyarısı)*
+- [cursor/plugins](https://github.com/cursor/plugins) *(kök `LICENSE` dosyası yok; kurulum öncesi alt beceri lisansı kontrol edilmeli)*
