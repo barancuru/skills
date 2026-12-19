@@ -54,3 +54,4 @@ This page credits the open-source skill repositories we actively use or adapt id
 - [xai-org/plugin-marketplace](https://github.com/xai-org/plugin-marketplace) and [xai-org/grok-build-plugin-cc](https://github.com/xai-org/grok-build-plugin-cc)
 - [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), [steipete/agent-scripts](https://github.com/steipete/agent-scripts), [cloudflare/skills](https://github.com/cloudflare/skills), [huggingface/skills](https://github.com/huggingface/skills), [trailofbits/skills](https://github.com/trailofbits/skills) *(CC-BY-SA-4.0 notice)*
 - [cursor/plugins](https://github.com/cursor/plugins) *(no root `LICENSE`; verify sub-skill licensing before adoption)*
+- [poteto/how](https://github.com/poteto/how), [poteto/noodle](https://github.com/poteto/noodle), [poteto/brainmaxxing](https://github.com/poteto/brainmaxxing) *(MIT)*
