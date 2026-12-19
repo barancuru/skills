@@ -37,15 +37,28 @@ def ezgi(sure):
     return cikti / np.abs(cikti).max() * 0.28  # konuşmanın önüne geçmesin
 
 
-def sesli(w):
+# Gürültüye çökme sezgisi. İnsan sesi 70-400 Hz arasında periyodiktir, gürültü değildir. Eşiklerin neden
+# tam bu değerler olduğuna dair ölçüm kaydı yok; değiştirirsen örneklerle sına. Sonuç yalnız uyarı basar, asıl denetim denetle.py'deki Whisper karşılaştırmasıdır.
+SESSIZLIK_RMS = .01      # altındaki çerçeve sessiz sayılır, orana katılmaz
+PERIYODIK_ESIK = .45     # özilinti tepesi / toplam enerji: üstü "sesli çerçeve"
+EN_AZ_SESLI_ORAN = .2    # sesli çerçeve oranı bunun altındaysa ses çökmüş sayılır
+
+
+def sesli(dalga):
     """Modelin gürültüye çöktüğünü yakalar: 40 ms çerçevelerde 70-400 Hz özilinti tepesi."""
-    n = int(.04 * SR); c = w[:len(w) // n * n].reshape(-1, n); c = c[np.sqrt((c ** 2).mean(1)) > .01]
-    if not len(c): return False
-    o = np.fft.irfft(np.abs(np.fft.rfft(c, 2 * n)) ** 2)[:, :n]
-    return bool(((o[:, SR // 400:SR // 70].max(1) / o[:, 0]) > .45).mean() >= .2)
+    boy = int(.04 * SR)
+    cerceve = dalga[:len(dalga) // boy * boy].reshape(-1, boy)
+    cerceve = cerceve[np.sqrt((cerceve ** 2).mean(1)) > SESSIZLIK_RMS]
+    if not len(cerceve):
+        return False
+    ozilinti = np.fft.irfft(np.abs(np.fft.rfft(cerceve, 2 * boy)) ** 2)[:, :boy]
+    tepe = ozilinti[:, SR // 400:SR // 70].max(1) / ozilinti[:, 0]
+    return bool((tepe > PERIYODIK_ESIK).mean() >= EN_AZ_SESLI_ORAN)
 
 
-# n. deneme: (harf/sn, yön vektörü dozu, tohum farkı). Süre model tahmininden değil harf sayısından gelir.
+# n. deneme: (harf/sn, yön vektörü dozu, tohum farkı). Süre modelin kendi tahmininden değil harf
+# sayısından gelir: tahmin çoğu cümlede uzundu ve model boşluğu sözcük tekrarıyla dolduruyordu. Sıradaki
+# deneme, öncekini denetle.py bozuk bulursa kullanılır. Doz: .12 altı sesi değiştirmiyor, .3 üstü bozuyor; 0 = örnekten sürdürme.
 DENEMELER = [(16, .20, 0), (18, .22, 0), (14.5, .20, 0), (17, .25, 0), (16.6, .20, 1), (15.3, .25, 2), (17.5, .22, 3), (13.5, .22, 4), (18, 0, 0), (15.5, 0, 0)]
 
 

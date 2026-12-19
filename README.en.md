@@ -2,23 +2,23 @@
 
 [Türkçe](README.md) · [Curated External Sources](CURATED.en.md) · [License](LICENSE) · [NOTICE](NOTICE)
 
-**Bilingual (Turkish primary, English secondary)** `SKILL.md` agent skills for Claude Code, OpenAI Codex, Gemini CLI, Cursor, and other compatible agents—plus a zero-dependency overlap checker and single-source skill router.
+**Bilingual (Turkish primary, English secondary)** `SKILL.md` agent skills for Claude Code, OpenAI Codex, Gemini CLI, Cursor, and other compatible agents—6 original and 3 adapted, plus a zero-dependency overlap checker, a skill router and an install approval hook.
 
-> Rather than mirroring third-party repositories, this repo publishes our **9 original/adapted skills** and **2 stdlib-only tools**, while crediting the open-source skill repos we rely on in [CURATED.en.md](CURATED.en.md) with pinned commit SHAs and licenses.
+> Rather than mirroring third-party repositories, this repo publishes **6 original and 3 adapted skills** and **3 stdlib-only tools**, while crediting the open-source skill repos we rely on in [CURATED.en.md](CURATED.en.md) with pinned commit SHAs and licenses.
 
 ## Skills (9)
 
-| Skill | Turkish (primary) | English | Summary |
-|---|---|---|---|
-| `ses-uretim` | [SKILL.md](skills/ses-uretim/SKILL.md) | [SKILL.md](skills-en/ses-uretim/SKILL.md) | Offline local Turkish TTS (FreyaTTS-small) + Whisper QA retry loop + SRT subtitles + procedural intro |
-| `video-uretim` | [SKILL.md](skills/video-uretim/SKILL.md) | [SKILL.md](skills-en/video-uretim/SKILL.md) | Deterministic `ciz(t)` HTML canvas + Playwright + ffmpeg narrated MP4 pipeline |
-| `uc-boyut` | [SKILL.md](skills/uc-boyut/SKILL.md) | [SKILL.md](skills-en/uc-boyut/SKILL.md) | Headless Blender (`bpy`, Cycles CPU) 3D scenes, models, and animations |
-| `beceri-alimi` | [SKILL.md](skills/beceri-alimi/SKILL.md) | [SKILL.md](skills-en/beceri-alimi/SKILL.md) | Pinned-SHA security vetting for external GitHub skills with A/B/C/D tiers and human approval gate |
-| `once-ara` | [SKILL.md](skills/once-ara/SKILL.md) | [SKILL.md](skills-en/once-ara/SKILL.md) | Search local skills/notes/code first, then at most 3 web searches (adapted from `affaan-m/ECC`) |
-| `gdpr-kvkk` | [SKILL.md](skills/gdpr-kvkk/SKILL.md) | [SKILL.md](skills-en/gdpr-kvkk/SKILL.md) | GDPR & Turkish KVKK (Law No. 6698) privacy compliance, DPIA, and audit prep (adapted from `alirezarezvani`) |
-| `iso27001` | [SKILL.md](skills/iso27001/SKILL.md) | [SKILL.md](skills-en/iso27001/SKILL.md) | ISO/IEC 27001:2022 ISMS, Annex A controls, SoA, incident response, and audit prep (adapted from `alirezarezvani`) |
-| `ste100` | [SKILL.md](skills/ste100/SKILL.md) | [SKILL.md](skills-en/ste100/SKILL.md) | ASD-STE100 style Simplified Technical English for UI strings, errors, and procedures |
-| `slop-gatekeeper` | [SKILL.md](skills/slop-gatekeeper/SKILL.md) | [SKILL.md](skills-en/slop-gatekeeper/SKILL.md) | Poteto Pyramid 4-layer repo audit and context-efficient `verify.sh` quality gate template |
+| Skill | Origin | Turkish (primary) | English | Summary |
+|---|---|---|---|---|
+| `ses-uretim` | Original | [SKILL.md](skills/ses-uretim/SKILL.md) | [SKILL.md](skills-en/ses-uretim/SKILL.md) | Offline local Turkish TTS (FreyaTTS-small) + Whisper QA retry loop + SRT subtitles + procedural intro |
+| `video-uretim` | Original | [SKILL.md](skills/video-uretim/SKILL.md) | [SKILL.md](skills-en/video-uretim/SKILL.md) | Deterministic `ciz(t)` HTML canvas + Playwright + ffmpeg narrated MP4 pipeline |
+| `uc-boyut` | Original | [SKILL.md](skills/uc-boyut/SKILL.md) | [SKILL.md](skills-en/uc-boyut/SKILL.md) | Headless Blender (`bpy`, Cycles CPU) 3D scenes, models, and animations |
+| `beceri-alimi` | Original | [SKILL.md](skills/beceri-alimi/SKILL.md) | [SKILL.md](skills-en/beceri-alimi/SKILL.md) | Pinned-SHA security vetting for external GitHub skills with A/B/C/D tiers and human approval gate |
+| `once-ara` | Adapted | [SKILL.md](skills/once-ara/SKILL.md) | [SKILL.md](skills-en/once-ara/SKILL.md) | Search local skills/notes/code first, then at most 3 web searches (adapted from `affaan-m/ECC`) |
+| `gdpr-kvkk` | Adapted | [SKILL.md](skills/gdpr-kvkk/SKILL.md) | [SKILL.md](skills-en/gdpr-kvkk/SKILL.md) | GDPR & Turkish KVKK (Law No. 6698) privacy compliance, DPIA, and audit prep (adapted from `alirezarezvani`) |
+| `iso27001` | Adapted | [SKILL.md](skills/iso27001/SKILL.md) | [SKILL.md](skills-en/iso27001/SKILL.md) | ISO/IEC 27001:2022 ISMS, Annex A controls, SoA, incident response, and audit prep (adapted from `alirezarezvani`) |
+| `ste100` | Original | [SKILL.md](skills/ste100/SKILL.md) | [SKILL.md](skills-en/ste100/SKILL.md) | ASD-STE100 style Simplified Technical English for UI strings, errors, and procedures |
+| `slop-gatekeeper` | Original | [SKILL.md](skills/slop-gatekeeper/SKILL.md) | [SKILL.md](skills-en/slop-gatekeeper/SKILL.md) | Poteto Pyramid 4-layer repo audit and context-efficient `verify.sh` quality gate template |
 
 Shared scripts, Docker recipes, and reference guides live under `skills/<name>/`; `skills-en/<name>/SKILL.md` points to them with relative links.
 
@@ -31,12 +31,14 @@ Zero external dependencies (Python standard library only):
   python3 tools/skill-overlap.py skills-en
   python3 tools/skill-overlap.py --threshold=0.15 ~/.claude/skills ./skills-en
   ```
-- **[`tools/skill-router/`](tools/skill-router/README.en.md):** Single-source JSON policy for required skills, family call caps (`entry`, `members`, `max`), rendered `CLAUDE.md`/`AGENTS.md` lists, and trigger eval cases.
+- **[`tools/skill-router/`](tools/skill-router/README.en.md):** Single-source JSON policy for required skills, family call caps (`entry`, `members`, `max`), rendered `CLAUDE.md`/`AGENTS.md` lists, and trigger eval cases. **Advisory only:** `check` takes the called skills from you through `--called=` and does not stop an agent.
   ```bash
   python3 tools/skill-router/skill_router.py validate tools/skill-router/skill-router.example.json --skills-dir skills-en
   python3 tools/skill-router/skill_router.py check tools/skill-router/skill-router.example.json --job=media --called=video-uretim,ses-uretim,uc-boyut
   python3 tools/skill-router/skill_router.py render tools/skill-router/skill-router.example.json agent-prompt
   ```
+
+- **[`tools/skill-gate/`](tools/skill-gate/README.en.md):** Claude Code `PreToolUse` hook that **blocks** writes to skill directories without human approval, so the approval rule in `beceri-alimi` does not depend on the agent's cooperation. Its README states its limits.
 
 ## Installation
 

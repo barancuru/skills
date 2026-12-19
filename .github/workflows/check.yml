@@ -40,5 +40,8 @@ jobs:
       - name: Validate router policy (EN)
         run: python3 tools/skill-router/skill_router.py validate tools/skill-router/skill-router.example.json --skills-dir skills-en
 
+      - name: Test skill-gate hook
+        run: python3 tools/skill-gate/test_skill_gate.py
+
       - name: Run ses-uretim self-test
         run: python3 skills/ses-uretim/scripts/denetle.py

@@ -10,6 +10,8 @@ Once an agent setup grows past ~20–30 skills, two failure modes appear: **trig
 - **`lists`:** single source of truth rendered into `CLAUDE.md` / `AGENTS.md` / system prompts (`render`).
 - **`eval_cases`:** prompt test cases defining expected and forbidden skills.
 
+> **Advisory only.** `check` takes the called skills from you through `--called=` and reports; it does not stop a running agent. `--strict` only changes the exit code, so blocking needs your own hook or CI step. For a hook that enforces install approval, see [`../skill-gate/`](../skill-gate/README.en.md).
+
 ## Usage
 ```bash
 # Validate policy schema and confirm all referenced skills exist on disk

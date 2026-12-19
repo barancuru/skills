@@ -28,6 +28,7 @@ Dışarıdan alınan her beceri, betik veya eklenti kurulmadan önce risk ve fı
    - **B. Metin + bağımlılıksız betikler:** yalnız standart kütüphane kullanan (Python, Node yerleşik modülleri, bash) betikler sabit commit'ten birebir alınır; `bubblewrap` veya `docker run --network none` gibi yalıtılmış/ağsız ortamda çalıştırılır.
    - **C. Tam kurulum:** npm/pip paketi, ikili dosya, ağ, hook, `settings.json`, MCP veya tarayıcı gerektirir. Otomatik kurulmaz; geliştirici sabit sürümle ve okuyarak kurar.
    - **D. Alma:** risk, bakım eksikliği, lisans sorunu veya çakışma nedeniyle reddedilir.
+6. **Bağımsız kontrol (B ve C):** risk tablosunu ayrı bir bağlama (yeni oturum ya da alt ajan) ver. Her iddiayı sabit commit'teki dosyadan doğrulasın ya da çürütsün; uyuşmayan maddeyi rapora yaz. Yapılmadıysa raporda "bağımsız kontrol yapılmadı" de.
 
 ## 2. Değerlendirme raporu
 Raporu proje/not dizinine (ör. `research/<beceri>-degerlendirme-YYYY-AA-GG.md`) kaydet:
@@ -38,8 +39,8 @@ Raporu proje/not dizinine (ör. `research/<beceri>-degerlendirme-YYYY-AA-GG.md`)
 - Rapor son satırı: **Kurmamı istersen bu mesaja yanıt olarak "kuralım" yaz (önerilen düzey: X). Başka düzey istersen "kuralım A" gibi yaz.**
 
 ## 3. İnsan onayından sonra kurulum
-- Kullanıcı açıkça onay vermeden hiçbir düzeyde dosya kopyalama veya paket kurma.
+- Kullanıcı açıkça onay vermeden hiçbir düzeyde dosya kopyalama veya paket kurma. Claude Code'da bu kuralı `tools/skill-gate/` kancası zorlar; onay komutunu kullanıcı kendi terminalinde çalıştırır.
 - **A / B:** sabit SHA'dan birebir indir, `KAYNAKLAR.md` kaydına repo + SHA + lisans ekle.
-- **B doğrulaması:** indirilen her betiği kaynak ham URL'den SHA-256 ile karşılaştır.
+- **B doğrulaması:** incelediğin dosyaların SHA-256 değerini rapora yaz, kurulan dosyayı bu değerle karşılaştır. Bu, inceleme ile kurulum arasındaki değişikliği ve bozuk indirmeyi yakalar; kaynağın güvenilir olduğunu kanıtlamaz. Üst depodaki değişikliğe karşı koruyan şey 40 haneli commit'tir.
 - **C:** yalnız sabit sürümlü manuel kurulum adımlarını (`--ignore-scripts` / özet doğrulaması / geri alma) yürüt.
 - Kurulumdan sonra `tools/skill-overlap.py` (ve varsa `tools/skill-router/skill_router.py validate`) ile tetik çakışması ve politika bütünlüğünü doğrula.

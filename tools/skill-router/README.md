@@ -10,6 +10,8 @@ Ajan beceri sayısı 20–30'un üstüne çıktığında aynı anda iki sorun ba
 - **`lists`:** `CLAUDE.md` veya `AGENTS.md` içine yapıştırılacak beceri özet listelerinin tek kaynağı (`render`).
 - **`eval_cases`:** yönlendirme isabetini ölçmek için beklenen / yasaklı beceri vakaları.
 
+> **Danışma aracıdır.** `check`, çağrılan becerileri `--called=` ile sizden alır ve sonucu raporlar; çalışan ajanı durdurmaz. `--strict` yalnız çıkış kodunu değiştirir, engelleme için onu kendi kancanıza ya da CI adımınıza bağlamanız gerekir. Kurulum onayını zorlayan kanca: [`../skill-gate/`](../skill-gate/README.md).
+
 ## Kullanım
 ```bash
 # Politikayı ve becerilerin kurulu olduğunu doğrula

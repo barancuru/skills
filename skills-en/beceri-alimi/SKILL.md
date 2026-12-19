@@ -28,6 +28,7 @@ Review every third-party skill, script, or plugin for risks and overlap before i
    - **B. Text + stdlib-only scripts:** copy self-contained scripts verbatim from the pinned SHA and run them inside a network-isolated sandbox (e.g., `bubblewrap` or `docker run --network none`).
    - **C. Full manual install:** requires npm/pip packages, binaries, network access, hooks, `settings.json`, MCP servers, or a browser. Never auto-install; a human installs pinned versions after review.
    - **D. Reject.**
+6. **Independent check (B and C):** give the risk table to a separate context (a new session or a subagent). It confirms or refutes each claim from the files at the pinned commit; record any mismatch in the report. If you skipped this, write "no independent check".
 
 ## 2. Report format
 Save the report (e.g., `research/<skill>-vetting-YYYY-MM-DD.md`) with:
@@ -38,8 +39,8 @@ Save the report (e.g., `research/<skill>-vetting-YYYY-MM-DD.md`) with:
 - Closing line: **Reply "install" to proceed with recommended tier X (or e.g. "install A" to choose another tier).**
 
 ## 3. After human approval
-- Do not copy files or install packages without explicit approval.
+- Do not copy files or install packages without explicit approval. In Claude Code the `tools/skill-gate/` hook enforces this; the user runs the approval command in their own terminal.
 - **A / B:** download strictly from the pinned SHA and log repo + SHA + license in `KAYNAKLAR.md` / `CURATED.en.md`.
-- **B verification:** verify downloaded scripts match the upstream pinned raw bytes (SHA-256).
+- **B verification:** record the SHA-256 of the files you reviewed and compare the installed files with it. This catches changes between review and install and corrupt downloads; it does not prove the source is trustworthy. The 40-character commit is what protects against upstream changes.
 - **C:** follow pinned manual install commands (`--ignore-scripts`, checksum checks, rollback instructions).
 - After installation, run `tools/skill-overlap.py` (and `tools/skill-router/skill_router.py validate` if used) to catch trigger collisions.

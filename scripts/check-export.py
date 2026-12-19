@@ -4,8 +4,8 @@
 Checks:
 1. Forbidden internal terms (case-insensitive) across all repo files except this script.
 2. Secret patterns (API keys, tokens, private keys, bearer headers).
-3. YAML frontmatter (`name`, `description`) and TR/EN parity (exact 8 skills in skills/ and skills-en/).
-4. Required root files and mandatory NOTICE attribution strings.
+3. YAML frontmatter (`name`, `description`) and TR/EN parity (exact 9 skills in skills/ and skills-en/).
+4. Required root files, mandatory NOTICE attribution strings, 40-character commits in PINNED_FILES.
 5. Syntax checks: py_compile (.py), bash -n (.sh), node --check (.mjs), json.load (.json).
 """
 import json
@@ -57,7 +57,12 @@ SECRET_PATTERNS = [
 ]
 
 REQUIRED_ROOT = ["README.md", "README.en.md", "KAYNAKLAR.md", "CURATED.en.md", "LICENSE", "NOTICE"]
-REQUIRED_NOTICE = ["alirezarezvani/claude-skills", "affaan-m/ECC", "FreyaTTS", "VoxCPM"]
+REQUIRED_NOTICE = [
+    "alirezarezvani/claude-skills", "affaan-m/ECC", "FreyaTTS", "VoxCPM",
+    "Copyright (c) 2025 Alireza Rezvani", "Copyright (c) 2026 Affaan Mustafa", "Permission is hereby granted",
+]
+PINNED_FILES = {"NOTICE", "KAYNAKLAR.md", "CURATED.en.md", "skills/ses-uretim/docker/README.md"}
+SHORT_SHA = re.compile(r"`[0-9a-f]{7,39}`")
 BARANCURU_ALLOWED_FILES = {"LICENSE", "README.md", "README.en.md"}
 
 
@@ -139,6 +144,9 @@ def main():
             for term in FORBIDDEN_TERMS:
                 if term in low:
                     errors.append(f"forbidden term '{term}' in {rel}")
+            if rel in PINNED_FILES:
+                for sha in SHORT_SHA.findall(content):
+                    errors.append(f"short commit {sha} in {rel}: use all 40 characters")
             for label, pat in SECRET_PATTERNS:
                 if pat.search(content):
                     errors.append(f"secret pattern '{label}' in {rel}")
