@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Claude Code PreToolUse hook: no writes to skill directories without human approval (Python stdlib only).
+"""PreToolUse hook for Claude Code, Codex and Antigravity: no writes to skill directories without human approval (Python stdlib only).
 
-  skill_gate.py                          hook mode: reads the tool call from stdin; exit 2 blocks it
+  skill_gate.py                          Claude Code and Codex: reads the tool call from stdin; exit 2 blocks it
+  skill_gate.py antigravity              Antigravity: always exits 0 and prints {"decision": "allow" | "deny"}
   skill_gate.py approve <name> <sha|own> run by a human in their own terminal; valid for one hour
 
-Guarded directories: $SKILL_DIRS (colon separated), otherwise ~/.claude/skills and <project>/.claude/skills.
+Guarded directories: $SKILL_DIRS (colon separated), otherwise the default
+user and project skill directories of the three agents (USER_DIRS, PROJECT_DIRS).
 The Bash check is a heuristic, not a sandbox. See README.en.md for what it does not stop.
 """
 import json
@@ -16,6 +18,12 @@ import time
 
 APPROVALS = os.path.expanduser("~/.config/skill-gate")
 VALID_SECONDS = 3600
+USER_DIRS = ["~/.claude/skills", "~/.codex/skills", "~/.agents/skills", "~/.gemini/config/skills"]
+PROJECT_DIRS = [".claude/skills", ".codex/skills", ".agents/skills"]
+WRITE_TOOLS = {"write", "edit", "multiedit", "notebookedit", "write_file", "write_to_file", "edit_file", "replace_file_content",
+               "multi_replace_file_content", "sed_file", "notebook_edit"}
+SHELL_TOOLS = {"bash", "shell", "run_command", "exec_command", "local_shell"}
+PATCH_PATH = re.compile(r"^\*\*\* (?:(?:Add|Update|Delete) File|Move to): (.+?)\s*$", re.M)
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
 WRITES_ALL = {"mv", "rm", "rmdir", "tee", "touch", "mkdir", "chmod", "truncate", "unzip", "tar", "curl", "wget", "patch"}
 WRITES_LAST = {"cp", "ln", "install", "rsync", "scp"}  # reading from a skill directory is fine
@@ -29,7 +37,7 @@ APPROVING = re.compile(r"skill[-_]gate(\.py)?['\"]?\s+approve\b|\.config/skill-g
 
 def guarded_dirs(cwd):
     env = os.environ.get("SKILL_DIRS")
-    dirs = env.split(":") if env else ["~/.claude/skills", os.path.join(cwd, ".claude/skills")]
+    dirs = env.split(":") if env else USER_DIRS + [os.path.join(cwd, d) for d in PROJECT_DIRS]
     return [os.path.realpath(os.path.expanduser(d)) for d in dirs if d]
 
 
@@ -59,7 +67,7 @@ def check_path(path, cwd):
 
 
 def mentions_guarded(text, cwd):
-    places = guarded_dirs(cwd) + ["~/.claude/skills", ".claude/skills"]
+    places = guarded_dirs(cwd) + USER_DIRS + PROJECT_DIRS
     return any(p in text for p in places)
 
 
@@ -128,12 +136,27 @@ def check_simple(words, cwd):
 
 
 def hook(raw):
+    """Reason to block, or None. Claude Code and Codex send tool_name/tool_input, Antigravity sends toolCall."""
     try:
         call = json.loads(raw)
-        tool, args, cwd = call["tool_name"], call["tool_input"], call.get("cwd") or os.getcwd()
-        if tool == "Bash":
-            return check_bash(args["command"], cwd)
-        return check_path(args.get("file_path") or args["notebook_path"], cwd)
+        inner = call.get("toolCall")
+        tool, args = (inner["name"], inner.get("args") or {}) if inner else (call["tool_name"], call["tool_input"])
+        tool, cwd = tool.lower(), call.get("cwd") or os.getcwd()
+        if tool in SHELL_TOOLS:
+            command = args.get("command") or args.get("cmd") or args["CommandLine"]
+            if isinstance(command, list):  # Codex: ["bash", "-lc", "..."]
+                command = command[2] if len(command) == 3 and command[1] in ("-c", "-lc") else shlex.join(command)
+            return check_bash(command, os.path.join(cwd, args.get("Cwd") or args.get("workdir") or ""))
+        if tool == "apply_patch":
+            patch = args if isinstance(args, str) else args.get("input") or args.get("patch") or args["command"]
+            paths = PATCH_PATH.findall(patch if isinstance(patch, str) else "\n".join(patch))
+        elif tool in WRITE_TOOLS:
+            paths = [v for k, v in args.items() if re.search(r"path|file$", k, re.I)]
+        else:
+            return None
+        if not paths:
+            return "no target path in the tool call"
+        return next(filter(None, (check_path(p, cwd) for p in paths)), None)
     except Exception as e:  # fail closed: a crash would exit 1, which does not block
         return f"unreadable tool call ({type(e).__name__})"
 
@@ -152,11 +175,14 @@ def approve(name, sha):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["approve"] and len(sys.argv) == 4:
         approve(*sys.argv[2:])
-    elif len(sys.argv) > 1:
+    elif sys.argv[1:] not in ([], ["antigravity"]):
         sys.exit(__doc__)
     else:
         why = hook(sys.stdin.read())
-        if why:
-            print(f"skill-gate: blocked, {why}. Show the user the review report and ask them to run in their own "
-                  f"terminal: python3 {os.path.abspath(__file__)} approve <name> <40-character SHA, or own>", file=sys.stderr)
+        message = why and (f"skill-gate: blocked, {why}. Show the user the review report and ask them to run in their own "
+                           f"terminal: python3 {os.path.abspath(__file__)} approve <name> <40-character SHA, or own>")
+        if sys.argv[1:]:
+            print(json.dumps({"decision": "deny", "reason": message} if why else {"decision": "allow"}))
+        elif why:
+            print(message, file=sys.stderr)
             sys.exit(2)

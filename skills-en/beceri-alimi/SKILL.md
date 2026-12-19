@@ -39,7 +39,7 @@ Save the report (e.g., `research/<skill>-vetting-YYYY-MM-DD.md`) with:
 - Closing line: **Reply "install" to proceed with recommended tier X (or e.g. "install A" to choose another tier).**
 
 ## 3. After human approval
-- Do not copy files or install packages without explicit approval. In Claude Code the `tools/skill-gate/` hook enforces this; the user runs the approval command in their own terminal.
+- Do not copy files or install packages without explicit approval. In Claude Code, Codex and Antigravity the `tools/skill-gate/` hook enforces this; the user runs the approval command in their own terminal.
 - **A / B:** download strictly from the pinned SHA and log repo + SHA + license in `KAYNAKLAR.md` / `CURATED.en.md`.
 - **B verification:** record the SHA-256 of the files you reviewed and compare the installed files with it. This catches changes between review and install and corrupt downloads; it does not prove the source is trustworthy. The 40-character commit is what protects against upstream changes.
 - **C:** follow pinned manual install commands (`--ignore-scripts`, checksum checks, rollback instructions).

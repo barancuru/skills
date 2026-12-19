@@ -67,6 +67,31 @@ class SkillGateTest(unittest.TestCase):
             self.assertEqual(self.call("Bash", command=cmd), 0, cmd)
         self.assertEqual(self.call("Write", file_path="src/main.py"), 0)
 
+    def test_codex_calls(self):
+        patch = "*** Begin Patch\n*** Add File: .codex/skills/x/SKILL.md\n+a\n*** End Patch"
+        move = "*** Begin Patch\n*** Update File: a.md\n*** Move to: .agents/skills/x/SKILL.md\n*** End Patch"
+        for args in ({"command": patch}, {"input": patch}, {"command": move}):
+            self.assertEqual(self.call("apply_patch", **args), 2, args)
+        self.assertEqual(self.call("apply_patch", command=patch.replace(".codex/skills/x", "src")), 0)
+        self.assertEqual(self.call("exec_command", cmd="touch ~/.codex/skills/x/a"), 2)
+        self.assertEqual(self.call("Bash", command=["bash", "-lc", "touch ~/.codex/skills/x/a"]), 2)
+        self.assertEqual(self.call("view_image", path="a.png"), 0)
+
+    def test_antigravity_calls(self):
+        def decision(name, **args):
+            raw = json.dumps({"toolCall": {"name": name, "args": args}, "cwd": self.home}) if name else "broken"
+            p = subprocess.run([sys.executable, GATE, "antigravity"], input=raw, env={"HOME": self.home, "PATH": os.environ["PATH"]},
+                               capture_output=True, text=True)
+            self.assertEqual(p.returncode, 0)
+            return json.loads(p.stdout)["decision"]
+        self.assertEqual(decision("write_to_file", TargetFile="~/.gemini/config/skills/x/SKILL.md", CodeContent="a"), "deny")
+        self.assertEqual(decision("run_command", CommandLine="cp -r a skills/x", Cwd=self.home + "/.agents"), "deny")
+        self.assertEqual(decision(None), "deny")
+        self.assertEqual(decision("write_to_file", TargetFile="src/a.py", CodeContent="a"), "allow")
+        self.assertEqual(decision("view_file", AbsolutePath="~/.claude/skills/x/SKILL.md"), "allow")
+        self.approve("x")
+        self.assertEqual(decision("write_to_file", TargetFile="~/.gemini/config/skills/x/SKILL.md", CodeContent="a"), "allow")
+
     def test_fails_closed(self):
         for raw in ("", "[]", "{}", '{"tool_name": "Bash", "tool_input": {}}', '{"tool_name": "Write", "tool_input": {"file_path": 5}}',
                     json.dumps({"tool_name": "Write", "tool_input": {"file_path": "a\0b"}})):

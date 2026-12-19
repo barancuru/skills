@@ -38,7 +38,7 @@ Zero external dependencies (Python standard library only):
   python3 tools/skill-router/skill_router.py render tools/skill-router/skill-router.example.json agent-prompt
   ```
 
-- **[`tools/skill-gate/`](tools/skill-gate/README.en.md):** Claude Code `PreToolUse` hook that **blocks** writes to skill directories without human approval, so the approval rule in `beceri-alimi` does not depend on the agent's cooperation. Its README states its limits.
+- **[`tools/skill-gate/`](tools/skill-gate/README.en.md):** `PreToolUse` hook for Claude Code, Codex and Antigravity that **blocks** writes to skill directories without human approval, so the approval rule in `beceri-alimi` does not depend on the agent's cooperation. Its README states its limits.
 
 ## Installation
 

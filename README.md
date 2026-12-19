@@ -38,7 +38,7 @@ Ortak betikler, Docker tarifi ve referans belgeler `skills/<ad>/` altındadır; 
   python3 tools/skill-router/skill_router.py render tools/skill-router/skill-router.example.json agent-prompt
   ```
 
-- **[`tools/skill-gate/`](tools/skill-gate/README.md):** Claude Code `PreToolUse` kancası. İnsan onayı olmadan beceri dizinine yazmayı **engeller**; `beceri-alimi` metnindeki onay kuralını ajanın uyumuna bırakmaz. Sınırları README'sinde yazılıdır.
+- **[`tools/skill-gate/`](tools/skill-gate/README.md):** Claude Code, Codex ve Antigravity için `PreToolUse` kancası. İnsan onayı olmadan beceri dizinine yazmayı **engeller**; `beceri-alimi` metnindeki onay kuralını ajanın uyumuna bırakmaz. Sınırları README'sinde yazılıdır.
 
 ## Kurulum
 

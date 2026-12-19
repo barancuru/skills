@@ -39,7 +39,7 @@ Raporu proje/not dizinine (ör. `research/<beceri>-degerlendirme-YYYY-AA-GG.md`)
 - Rapor son satırı: **Kurmamı istersen bu mesaja yanıt olarak "kuralım" yaz (önerilen düzey: X). Başka düzey istersen "kuralım A" gibi yaz.**
 
 ## 3. İnsan onayından sonra kurulum
-- Kullanıcı açıkça onay vermeden hiçbir düzeyde dosya kopyalama veya paket kurma. Claude Code'da bu kuralı `tools/skill-gate/` kancası zorlar; onay komutunu kullanıcı kendi terminalinde çalıştırır.
+- Kullanıcı açıkça onay vermeden hiçbir düzeyde dosya kopyalama veya paket kurma. Claude Code, Codex ve Antigravity'de bu kuralı `tools/skill-gate/` kancası zorlar; onay komutunu kullanıcı kendi terminalinde çalıştırır.
 - **A / B:** sabit SHA'dan birebir indir, `KAYNAKLAR.md` kaydına repo + SHA + lisans ekle.
 - **B doğrulaması:** incelediğin dosyaların SHA-256 değerini rapora yaz, kurulan dosyayı bu değerle karşılaştır. Bu, inceleme ile kurulum arasındaki değişikliği ve bozuk indirmeyi yakalar; kaynağın güvenilir olduğunu kanıtlamaz. Üst depodaki değişikliğe karşı koruyan şey 40 haneli commit'tir.
 - **C:** yalnız sabit sürümlü manuel kurulum adımlarını (`--ignore-scripts` / özet doğrulaması / geri alma) yürüt.
